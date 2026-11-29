@@ -4,8 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar · Aktien, Krypto, Rohstoffe</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Live-Kurse, Charts, Trend-Signale und Community für Aktien, Krypto und Rohstoffe.">
+<meta name="theme-color" content="#07060a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Radar">
+<meta property="og:title" content="Radar · Aktien, Krypto & Rohstoffe live">
+<meta property="og:description" content="Live-Kurse, Kerzen-Charts, Trend-Signale, Heatmap und Community-Chat.">
+<meta property="og:url" content="https://saschaeggel13-jpg.github.io/radar/">
+<meta property="og:image" content="https://saschaeggel13-jpg.github.io/radar/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://saschaeggel13-jpg.github.io/radar/og.png">
 <style>
 /* VOICE: edel, nachts, wie eine Private-Banking-Lounge mit Kursmonitor
    IDEA: Radar – ein Schirm, der die Märkte abtastet; Top-Beweger leuchten auf
@@ -14,14 +30,15 @@
    LAYOUT: Tafel, Filter + Liste, Detailansicht mit Zeiträumen, Chart und Signal, Footer */
 :root{color-scheme:dark;--bg:#07060a;--ink:#f3eee6;--mut:#a39bb2;--line:#262036;--card:#110e19;--g:#07060a;--lime:#f2c14e;--coral:#ff3b5c;--vio:#8b5cf6;--vio2:#6d3df0;--gold2:#c9922e;--up:#f2c14e;--dn:#ff3b5c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 nav{background:rgba(7,6,10,.92);color:var(--ink);padding:14px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
 nav .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
-.logo{font:700 21px "Inter Tight",sans-serif;display:inline-flex;align-items:center;gap:10px;letter-spacing:.01em;color:var(--ink)}.logo svg{width:30px;height:30px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.navr{display:flex;gap:8px;align-items:center}
+.logo{font:700 21px "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:inline-flex;align-items:center;gap:10px;letter-spacing:.01em;color:var(--ink)}.logo svg{width:30px;height:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 16px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.cta{background:linear-gradient(180deg,#ffd877,#f2c14e 45%,#c9922e);color:#16110a;box-shadow:0 6px 22px -8px rgba(242,193,78,.6)}.btn.cta:hover{filter:brightness(1.08)}
 .btn.dark{background:linear-gradient(180deg,#9b6bff,#6d3df0);color:#fff;box-shadow:0 6px 22px -10px rgba(139,92,246,.8)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
@@ -37,30 +54,44 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:#fff}
 .help ol{margin:0 0 12px;padding-left:20px}
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 22px;font-size:15px}
-.stats b{font:700 26px "Inter Tight",sans-serif;color:var(--lime);display:block}
+.stats b{font:700 26px "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--lime);display:block}
 .boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:28px}
 .board{background:linear-gradient(180deg,#141020,#0c0a12);border:1px solid rgba(139,92,246,.35);border-radius:18px;padding:clamp(14px,2.5vw,24px);box-shadow:0 30px 60px -30px rgba(139,92,246,.55),inset 0 1px 0 rgba(255,255,255,.06)}
 .board h3{font-size:18px;color:#fff;margin-bottom:6px}
 .brow{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 2px;border:0;border-top:1px solid rgba(255,255,255,.07);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
 .brow:hover .bsym{text-decoration:underline}
-.bsym{font:700 clamp(20px,2.6vw,26px) "Inter Tight",sans-serif;color:#fff}
+.bsym{font:700 clamp(20px,2.6vw,26px) "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff}
 .bnm{font-size:14px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bch{font:700 17px "Inter Tight",sans-serif;white-space:nowrap}
+.bch{font:700 17px "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;white-space:nowrap}
 .bch.up{color:var(--up);text-shadow:0 0 14px rgba(242,193,78,.45)}.bch.dn{color:var(--dn);text-shadow:0 0 14px rgba(255,59,92,.45)}
 h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}
 .lead{color:var(--mut);max-width:64ch;margin:0 0 22px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--lime);color:#16110a;border-color:var(--lime)}.chip[aria-pressed=true] .small{color:inherit;opacity:.65}
-input,select{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input,select{font:16px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 #q{flex:1 1 220px}
 .count{font-size:14px;color:var(--mut);margin:0 0 8px}
 .list{border-top:1px solid var(--line)}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;border-bottom:1px solid var(--line)}
+.lrow .item{border-bottom:0}
+.star{width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;border-radius:12px}
+.star[aria-pressed=true]{color:var(--lime);text-shadow:0 0 12px rgba(242,193,78,.6)}
+.star:hover{background:var(--card)}
+.dacts{display:flex;gap:8px;align-items:center;flex:none}
+.ic{min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ic[aria-pressed=true]{color:var(--lime);border-color:rgba(242,193,78,.6)}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.tile{min-height:74px;border:0;border-radius:12px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);font:inherit;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile b{font:700 16px "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile span{font:600 14px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;width:100%;padding:12px 4px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:56px}
 .item:hover{background:var(--card);box-shadow:inset 3px 0 0 var(--vio)}
-.isym{font:700 18px "Inter Tight",sans-serif}
+.isym{font:700 18px "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .inm{font-size:14px;color:var(--mut)}
-.ipx{font:600 17px "Inter Tight",sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ipx{font:600 17px "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ich{font-size:14px;text-align:right;white-space:nowrap}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:2px;background:var(--card);color:var(--mut);border:1px solid var(--line)}
 .tag.k{background:rgba(139,92,246,.22);color:#c9b2ff;border-color:rgba(139,92,246,.5)}
@@ -75,15 +106,15 @@ input,select{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-ra
 .dhead h2{font-size:clamp(30px,5vw,44px);margin:0}
 .x{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
 .dpx{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin:14px 0 4px}
-.dpx b{font:700 clamp(28px,5vw,40px) "Inter Tight",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-.dpx span{font:600 18px Inter,sans-serif;white-space:nowrap}
+.dpx b{font:700 clamp(28px,5vw,40px) "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dpx span{font:600 18px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;white-space:nowrap}
 .tf{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-top:14px;scrollbar-width:thin}
-.tf button{flex:none;min-height:40px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.tf button{flex:none;min-height:40px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer}
 .tf button[aria-pressed=true]{background:var(--vio2);color:#fff;border-color:var(--vio)}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
 .ctl .tf{margin-top:0;flex:1 1 260px}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex:none}
-.seg button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 14px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .seg button[aria-pressed=true]{background:var(--lime);color:#16110a}
 .seg svg{width:16px;height:16px}
 .fig{position:relative;height:280px;border-radius:14px;background:var(--card);border:1px solid var(--line);touch-action:pan-y}
@@ -92,6 +123,7 @@ input,select{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-ra
 .fig .msg:empty{display:none}
 .fig .msg strong{color:var(--ink);font-size:17px}
 .tip{position:absolute;top:8px;left:10px;max-width:calc(100% - 20px);font-size:13px;line-height:1.4;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 9px;pointer-events:none;display:none;font-variant-numeric:tabular-nums}
+.rsiw{margin-top:10px}.fig.rsi{height:90px;min-height:0;margin-top:4px}
 .rng{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);margin-top:6px}
 .sig{margin-top:16px;border-radius:14px;border:1px solid var(--line);padding:16px}
 .sig h3{font-size:21px;margin-bottom:8px}
@@ -104,23 +136,26 @@ input,select{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-ra
 .cform{display:grid;gap:10px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .cform .r{display:flex;flex-wrap:wrap;gap:10px}
 .cform .r>*{flex:1 1 150px}
-textarea{font:16px/1.45 Inter,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:84px;resize:vertical;width:100%}
+textarea{font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:84px;resize:vertical;width:100%}
 textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .cform .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .feed{list-style:none;margin:0;padding:0}
 .post{display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px "Inter Tight",sans-serif;background:linear-gradient(180deg,#9b6bff,#6d3df0);color:#fff}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#9b6bff,#6d3df0);color:#fff}
 .av.auto{background:linear-gradient(180deg,#ffd877,#c9922e);color:#16110a}
 .meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .meta b{color:var(--ink);font-size:15px}
 .post p{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
 .post a{color:var(--lime);font-weight:600;overflow-wrap:anywhere}
 .new{font-size:11px;font-weight:700;background:var(--vio);color:#fff;padding:1px 7px;border-radius:999px}
+.rep{background:none;border:0;color:var(--mut);font:500 13px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:8px 0;min-height:36px;cursor:pointer;display:block;margin-top:2px}
+.rep:hover{color:var(--dn)}.rep[data-sure]{color:var(--dn);font-weight:700}
+.post.hid{opacity:.6}
 .note{font-size:14px;color:var(--mut);padding:12px 0}
 .newsband .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .nitem{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}
 .nitem:hover{border-color:var(--vio)}
-.nitem b{display:block;font:600 16px/1.35 Inter,sans-serif;margin:4px 0}
+.nitem b{display:block;font:600 16px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:4px 0}
 .foot-cta{background:radial-gradient(800px 300px at 50% 120%,rgba(139,92,246,.35),transparent 70%),#0b0911;color:var(--mut);border-top:1px solid var(--line)}
 .foot-cta .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .foot-cta h2{color:#fff}
@@ -131,21 +166,14 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px
 </head>
 <body>
 <nav><div class="wrap"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd877"/><stop offset="1" stop-color="#c9922e"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="none" stroke="#8b5cf6" stroke-width="1.6"/><circle cx="16" cy="16" r="9" fill="none" stroke="#8b5cf6" stroke-width="1.2" opacity=".7"/><circle cx="16" cy="16" r="4" fill="none" stroke="#8b5cf6" stroke-width="1" opacity=".6"/><path d="M16 16 L16 2 A14 14 0 0 1 28.1 9 Z" fill="url(#rg)" opacity=".85"/><circle cx="22" cy="10" r="1.8" fill="#ff3b5c"/></svg>Radar</span>
-<a class="btn cta" href="https://trench.io/?ref=BDSR1313" target="_blank" rel="noopener">Zu trench.io →</a></div></nav>
+<div class="navr"><button class="ic" id="lang" type="button" aria-label="Sprache wechseln">EN</button><a class="btn cta" href="https://trench.io/?ref=BDSR1313" target="_blank" rel="noopener">Zu trench.io →</a></div></div></nav>
 
 <header class="hero band">
 <div class="wrap">
 <h1>Aktien, Krypto und Rohstoffe auf einer Tafel</h1>
 <p>Alle Werte aus der trench.io-App mit Kurs und 24-Stunden-Veränderung. Tippe auf einen Wert für Chart und Trend-Signal.</p>
 <div class="status" id="status" role="status"><span class="dot"></span><span id="stxt">Verbinde mit Live-Daten …</span></div>
-<details class="help" id="help" hidden>
-<summary>So bekommst du Live-Kurse</summary>
-<p style="margin:0 0 8px">Diese Vorschau darf keine Daten aus dem Internet laden, darum siehst du die Momentaufnahme vom 29.11.2026, 04:25 Uhr. Live laufen die Kurse, sobald die Seite ausserhalb von Claude geöffnet wird:</p>
-<ol>
-<li>Am Computer: die Datei <b>maerkte-im-blick.html</b> aus dem Chat mit Claude herunterladen und doppelklicken. Sie läuft direkt im Browser.</li>
-<li>Für alle mit Link: die Datei auf app.netlify.com/drop ziehen. Du bekommst sofort eine eigene Adresse, auch fürs Handy.</li>
-</ol>
-</details>
+
 <div class="stats" id="stats"></div>
 <a class="btn cta" href="https://trench.io/?ref=BDSR1313" target="_blank" rel="noopener">Jetzt auf trench.io handeln →</a>
 <div class="boards">
@@ -154,6 +182,13 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px
 </div>
 </div>
 </header>
+
+<section class="band" id="heat" style="padding-bottom:0"><div class="wrap">
+<h2>Heatmap</h2>
+<p class="lead">Die stärksten Bewegungen der letzten 24 Stunden. Je kräftiger die Farbe, desto grösser die Veränderung. Gold heisst gestiegen, Rot gefallen.</p>
+<div class="bar" id="hchips"></div>
+<div class="heat" id="hgrid"></div>
+</div></section>
 
 <section class="band" id="liste"><div class="wrap">
 <h2>Alle Werte</h2>
@@ -183,11 +218,11 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px
 <a class="btn cta" href="https://trench.io/?ref=BDSR1313" target="_blank" rel="noopener">trench.io öffnen →</a>
 </div></section>
 
-<footer><div class="wrap">Keine Anlageberatung. Der Handel mit Aktien, Kryptowährungen und Rohstoffen, besonders mit Hebel, birgt hohe Risiken. Du kannst dein eingesetztes Kapital verlieren. Live-Kurse: öffentliche Marktdaten von Hyperliquid (api.hyperliquid.xyz), Mittelkurs aus dem Orderbuch. Sie können leicht von den Kursen in der trench.io-App abweichen. Ohne Live-Verbindung: Momentaufnahme aus einer Bildschirmaufnahme, automatisch ausgelesen, einzelne Werte können falsch sein. News: Finnhub. Community-Beiträge sind Meinungen der Nutzer. Die Links zu trench.io sind Empfehlungslinks mit dem Code BDSR1313.</div></footer>
+<footer><div class="wrap">Keine Anlageberatung. Der Handel mit Aktien, Kryptowährungen und Rohstoffen, besonders mit Hebel, birgt hohe Risiken. Du kannst dein eingesetztes Kapital verlieren. Live-Kurse: öffentliche Marktdaten von Hyperliquid (api.hyperliquid.xyz), Mittelkurs aus dem Orderbuch. Sie können leicht von den Kursen in der trench.io-App abweichen. Ohne Live-Verbindung: Momentaufnahme aus einer Bildschirmaufnahme, automatisch ausgelesen, einzelne Werte können falsch sein. News: Finnhub. Community-Beiträge sind Meinungen der Nutzer. Die Links zu trench.io sind Empfehlungslinks mit dem Code BDSR1313.<br><a href="rechtliches.html" style="color:var(--lime)">Impressum &amp; Datenschutz</a></div></footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dsym">
 <div class="det">
-<div class="dhead"><div><h2 id="dsym"></h2><div id="dname" class="inm"></div></div><button class="x" id="close" aria-label="Schliessen">×</button></div>
+<div class="dhead"><div><h2 id="dsym"></h2><div id="dname" class="inm"></div></div><div class="dacts"><button class="ic" id="dfav" aria-pressed="false" aria-label="Als Favorit markieren">☆</button><button class="ic" id="dshare" type="button">Teilen</button><button class="x" id="close" aria-label="Schliessen">×</button></div></div>
 <div class="dpx"><b id="dpx"></b><span id="dch"></span></div>
 <div class="small" id="dstand"></div>
 <div class="ctl"><div class="tf" id="tf" role="group" aria-label="Zeitraum"></div>
@@ -197,6 +232,12 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px
 </div></div>
 <div class="fig" id="fig"><svg id="chart" aria-hidden="true"></svg><div class="tip" id="tip"></div><div class="msg" id="cmsg"></div></div>
 <div class="rng" id="rng"></div>
+<div class="bar" id="ind" role="group" aria-label="Indikatoren" style="margin:10px 0 0">
+<button class="chip" data-ind="ma" aria-pressed="false"><span style="color:#f3eee6">━</span> Ø 20 <span style="color:var(--vio)">━</span> Ø 50</button>
+<button class="chip" data-ind="vol" aria-pressed="false">Volumen</button>
+<button class="chip" data-ind="rsi" aria-pressed="false">RSI</button>
+</div>
+<div class="rsiw" id="rsiw" hidden><div class="small" id="rsil">RSI (14)</div><div class="fig rsi"><svg id="rsi" aria-hidden="true"></svg></div></div>
 <div class="sig" id="sig"></div>
 <section class="comm" aria-labelledby="ctitle">
 <h3 id="ctitle">Community und News</h3>
@@ -216,7 +257,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px
 <button class="chip" data-f="auto" aria-pressed="false">Automatische News</button>
 </div>
 <ul class="feed" id="feed"></ul>
-<p class="small">Beiträge sind Meinungen der Nutzer und keine Anlageberatung. Prüfe Meldungen immer selbst, bevor du handelst.</p>
+<p class="small">Beiträge sind Meinungen der Nutzer und keine Anlageberatung. Prüfe Meldungen immer selbst, bevor du handelst. Keine Beleidigungen, keine Werbung für Chat-Gruppen, keine Gewinnversprechen. Beiträge, die mehrfach gemeldet werden, werden ausgeblendet.</p>
 </section>
 <p style="margin:18px 0 0"><a class="btn dark" href="https://trench.io/?ref=BDSR1313" target="_blank" rel="noopener">Auf trench.io handeln →</a></p>
 </div>
@@ -228,7 +269,8 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px
 const CONFIG={
  supabaseUrl:'https://gisgcodkiuqfydutzptk.supabase.co',   /* z. B. 'https://abcdefgh.supabase.co' (für den Chat) */
  supabaseKey:'sb_publishable_dcef4y2KP2tgMF-TSLI_mw__YmkKzQF',   /* Publishable- bzw. anon-Key aus Supabase */
- finnhubKey:'dc60qbhr01qthr3ntjmgdc60qbhr01qthr3ntjn0'     /* kostenloser API-Key von finnhub.io (für automatische News) */
+ finnhubKey:'dc60qbhr01qthr3ntjmgdc60qbhr01qthr3ntjn0',
+ goatcounter:'bdsr1312'     /* Code von goatcounter.com, z. B. 'radar' (Besucherzähler) */     /* kostenloser API-Key von finnhub.io (für automatische News) */
 };
 const RAW=[["AAPL","Apple","Aktie","359,19 $","-0,08%"],["TSLA","Tesla","Aktie","399,88 $","-0,08%"],["AMZN","Amazon","Aktie","255,11 $","-0,23%"],["SPCX","SpaceX","Aktie","133,05 $","+0,53%"],["META","Meta Platforms","Aktie","626,58 $","-0,43%"],["MSFT","Microsoft","Aktie","494,92 $","-0,41%"],["COIN","Coinbase","Aktie","107,25 $","-0,94%"],["GOOGL","Alphabet","Aktie","276,34 $","-0,10%"],["HOOD","Robinhood","Aktie","67,94 $","-0,62%"],["NVDA","Nvidia","Aktie","148,95 $","-0,26%"],["BTC","Bitcoin","Krypto","59.283,85 $","-1,05%"],["2Z","2Z","Krypto","$0.015515","-10,52%"],["AAOI","Applied Optoelectronics","Aktie","41,14 $","+0,30%"],["0G","0G","Krypto","$0.099050","-7,69%"],["AAVE","AAVE","Krypto","91,72 $","-2,65%"],["ABNB","ABNB","Aktie","179,16 $","Geschlossen"],["ADA","ADA","Krypto","$0.14415","-2,27%"],["AERO","AERO","Krypto","$0.37535","-2,68%"],["AIXBT","AIXBT","Krypto","$0.012085","-3,40%"],["ALGO","ALGO","Krypto","$0.078100","-2,27%"],["ALT","ALT","Krypto","$0.0041680","-4,25%"],["AMAT","AMAT","Aktie","321,79 $","+0,72%"],["AMC","AMC","Aktie","3,18 $","Geschlossen"],["AMD","AMD","Aktie","422,89 $","-0,35%"],["ANIME","ANIME","Krypto","$0.0021475","-2,61%"],["ANT","ANT","Aktie","92,46 $","+1,00%"],["APE","APE","Krypto","$0.068460","-4,22%"],["APEX","APEX","Krypto","$0.11891","-5,31%"],["APP","APP","Aktie","399,52 $","Geschlossen"],["APT","APT","Krypto","$0.37325","-3,13%"],["AR","AR","Krypto","2,19 $","-2,48%"],["ARB","ARB","Krypto","$0.11103","-2,04%"],["ARM","ARM","Aktie","171,42 $","+0,13%"],["ASML","ASML","Aktie","1.328,20 $","+0,08%"],["ASTER","ASTER","Krypto","$0.49585","-1,36%"],["ASTS","AST SpaceMobile","Aktie","26,62 $","Geschlossen"],["ATOM","ATOM","Krypto","1,16 $","-4,55%"],["AVAX","AVAX","Krypto","6,43 $","-2,53%"],["AVGO","AVGO","Aktie","312,90 $","+0,09%"],["AVNT","AVNT","Krypto","$0.057810","-4,89%"],["AXS","AXS","Krypto","$0.61615","-4,71%"],["AZTEC","AZTEC","Krypto","$0.0080840","-4,91%"],["BA","BA","Aktie","167,41 $","Geschlossen"],["BABA","BABA","Aktie","90,22 $","+0,35%"],["BABY","BABY","Krypto","$0.0096830","+0,92%"],["BANANA","BANANA","Krypto","2,50 $","+1,60%"],["BB","BB","Aktie","8,99 $","+0,09%"],["BCH","BCH","Krypto","212,33 $","+1,59%"],["BE","BE","Aktie","162,94 $","+0,10%"],["BIGTIME","BIGTIME","Krypto","$0.0049635","-9,74%"],["BIO","BIO","Krypto","$0.014395","-5,17%"],["BIRD","BIRD","Aktie","1,14 $","+0,25%"],["BLUR","BLUR","Krypto","$0.0057465","-19,11%"],["BMNR","BMNR","Aktie","13,69 $","-1,24%"],["BNB","BNB","Krypto","550,79 $","-0,58%"],["BOME","BOME","Krypto","$0.0₃4568","-3,00%"],["BERA","BERA","Krypto","$0.072905","-9,46%"],["BRENTOIL","Brent Crude Oil","Rohstoff","90,51 $","-0,40%"],["BOT","BOT","Aktie","18,15 $","-1,12%"],["BRETT","BRETT","Krypto","$0.0029795","-2,82%"],["BSV","BSV","Krypto","13,98 $","-2,79%"],["BX","BX","Aktie","122,54 $","-0,08%"],["CAKE","CAKE","Krypto","1,54 $","-0,91%"],["CAMBRICON","CAMBRICON","Aktie","166,32 $","-1,06%"],["CASHCAT","CASHCAT","Krypto","$0.042534","-4,99%"],["CBRS","CBRS","Aktie","93,51 $","-0,20%"],["CC","CC","Krypto","$0.072685","-4,02%"],["CELO","CELO","Krypto","$0.057640","-3,89%"],["CHIP","CHIP","Krypto","$0.026350","-4,29%"],["CL","WTI Crude Oil","Rohstoff","83,18 $","-0,46%"],["CLSK","CLSK","Aktie","5,13 $","Geschlossen"],["COPPER","Copper","Rohstoff","5,64 $","+0,14%"],["COST","COST","Aktie","1.097,14 $","-0,38%"],["CRCL","CRCL","Aktie","49,24 $","-0,94%"],["CRM","CRM","Aktie","199,73 $","Geschlossen"],["CRV","CRV","Krypto","$0.17285","-1,00%"],["CRWD","CRWD","Aktie","217,20 $","Geschlossen"],["CRWV","CRWV","Aktie","43,84 $","-0,10%"],["CVX","CVX","Aktie","214,37 $","-0,17%"],["CXMT","CXMT","Aktie","5,74 $","+2,98%"],["DASH","DASH","Aktie","35,38 $","-1,19%"],["DELL","DELL","Aktie","315,36 $","+0,38%"],["DIA","SPDR Dow Jones ETF","ETF","507,60 $","Geschlossen"],["DIS","DIS","Aktie","127,70 $","Geschlossen"],["DKNG","DKNG","Aktie","17,86 $","+0,17%"],["DOGE","DOGE","Krypto","$0.056385","-1,82%"],["DOT","DOT","Krypto","$0.63775","-3,36%"],["DRAM","DRAM","ETF","37,96 $","+1,00%"],["DYM","DYM","Krypto","$0.010460","-7,27%"],["DYDX","DYDX","Krypto","$0.067270","-4,65%"],["EBAY","EBAY","Aktie","113,94 $","-0,11%"],["EIGEN","EIGEN","Krypto","$0.10445","-5,30%"],["ENA","ENA","Krypto","$0.10084","-2,11%"],["ENS","ENS","Krypto","3,38 $","-2,84%"],["ETC","ETC","Krypto","5,67 $","-3,58%"],["ETHFI","ETHFI","Krypto","$0.42045","-3,85%"],["ETH","ETH","Krypto","1.644,75 $","-1,09%"],["EUR","Euro / US Dollar","Devisen","1,09 $","+0,01%"],["EWT","EWT","ETF","86,57 $","+0,22%"],["FARTCOIN","FARTCOIN","Krypto","$0.077125","-3,17%"],["FET","FET","Krypto","$0.12309","-1,01%"],["FIL","FIL","Krypto","$0.50975","-2,96%"],["GALA","GALA","Krypto","$0.0013655","-3,63%"],["FOGO","FOGO","Krypto","$0.0013965","-4,55%"],["GAS","GAS","Krypto","$0.91415","-5,56%"],["GBP","British Pound / US Dollar","Devisen","1,31 $","-0,12%"],["GEV","GEV","Aktie","738,32 $","+0,07%"],["EWY","EWY","ETF","136,94 $","+0,77%"],["GLW","GLW","Aktie","104,85 $","-0,30%"],["GME","GME","Aktie","26,42 $","-0,09%"],["GMT","GMT","Krypto","$0.0050585","-3,08%"],["GMX","GMX","Krypto","8,50 $","-1,89%"],["GOAT","GOAT","Krypto","$0.011197","-1,11%"],["GOLD","Gold","Rohstoff","3.664,13 $","-0,05%"],["GIGADEV","GIGADEV","Aktie","34,29 $","+3,02%"],["GRAM","GRAM","Krypto","$0.95575","-2,09%"],["GRASS","GRASS","Krypto","$0.34555","-5,30%"],["GRIFFAIN","GRIFFAIN","Krypto","$0.0097380","-3,66%"],["HBAR","HBAR","Krypto","$0.051825","-3,04%"],["HEMI","HEMI","Krypto","$0.0030440","-6,22%"],["HIMS","HIMS","Aktie","15,06 $","-0,66%"],["HO","HO","Rohstoff","3,71 $","+2,08%"],["HYPE","HYPE","Krypto","62,52 $","-2,59%"],["HYPER","HYPER","Krypto","$0.037686","-6,56%"],["HYUNDAI","HYUNDAI","Aktie","202,89 $","+0,73%"],["IBM","IBM","Aktie","248,97 $","-0,19%"],["HMSTR","HMSTR","Krypto","$0.0₃1169","-5,46%"],["ICE","ICE","Aktie","179,73 $","+0,23%"],["ICP","ICP","Krypto","1,88 $","-6,11%"],["INJ","INJ","Krypto","6,22 $","-0,52%"],["INTC","INTC","Aktie","57,00 $","-0,31%"],["IOTA","IOTA","Krypto","$0.031995","-1,49%"],["INIT","INIT","Krypto","$0.085785","+2,53%"],["JIO","JIO","Aktie","14,59 $","+0,30%"],["JP225","Nikkei 225","Index","58.852,00 $","-0,10%"],["JPY","US Dollar / Japanese Yen","Devisen","159,45 $","+0,10%"],["IREN","IREN","Aktie","13,74 $","+0,26%"],["JTO","JTO","Krypto","$0.22155","-5,84%"],["KAITO","KAITO","Krypto","$0.14565","-5,97%"],["KAS","KAS","Krypto","$0.025907","-2,48%"],["KIOXIA","KIOXIA","Aktie","53,71 $","+3,29%"],["KORU","KORU","ETF","6,21 $","+2,35%"],["KR200","KOSPI 200","Index","767,30 $","+0,35%"],["kSHIB","kSHIB","Krypto","$0.0035505","-3,12%"],["KSTR","KSTR","Aktie","20,05 $","+3,46%"],["LCID","LCID","Aktie","2,59 $","Geschlossen"],["LDO","LDO","Krypto","$0.23805","+1,04%"],["LINEA","LINEA","Krypto","$0.0015900","-5,92%"],["LINK","LINK","Krypto","9,09 $","-1,60%"],["LIT","LIT","Krypto","2,55 $","-4,11%"],["LITE","LITE","Aktie","515,17 $","+0,06%"],["LLY","LLY","Aktie","1.398,75 $","-0,12%"],["LRCX","LRCX","Aktie","192,39 $","+0,10%"],["LTC","LTC","Krypto","43,71 $","-2,31%"],["LAYER","LAYER","Krypto","$0.043320","-8,88%"],["LYTE","LYTE","Aktie","15,14 $","+0,43%"],["MANTA","MANTA","Krypto","$0.032890","-3,89%"],["MARA","MARA","Aktie","5,58 $","Geschlossen"],["MAGS","MAGS","ETF","66,51 $","-0,17%"],["ME","ME","Krypto","$0.033590","-13,25%"],["MEGA","MEGA","Krypto","$0.036995","-5,58%"],["MELANIA","MELANIA","Krypto","$0.044540","-7,69%"],["MEME","MEME","Krypto","$0.0₃2805","-3,76%"],["MERL","MERL","Krypto","$0.026715","-1,17%"],["MET","MET","Krypto","$0.17055","-11,40%"],["MINIMAX","MINIMAX","Aktie","14,82 $","+3,46%"],["MNT","Mantle","Krypto","$0.38787","+6,12%"],["MON","MON","Krypto","$0.0093550","-6,07%"],["MOODENG","MOODENG","Krypto","$0.028000","-3,98%"],["MINA","MINA","Krypto","$0.040115","-3,87%"],["MORPHO","MORPHO","Krypto","1,58 $","-3,57%"],["MOVE","MOVE","Krypto","$0.0048210","-12,33%"],["MRNA","MRNA","Aktie","227,19 $","-0,29%"],["MRVL","MRVL","Aktie","141,08 $","+0,27%"],["MSTR","MSTR","Aktie","80,60 $","-1,61%"],["MU","MU","Aktie","649,74 $","+0,44%"],["MUU","MUU","ETF","10,89 $","+1,03%"],["NAS100","Nasdaq 100","Index","26.701,50 $","-0,04%"],["NATGAS","Natural Gas","Rohstoff","3,50 $","-0,09%"],["NBIS","NBIS","Aktie","89,60 $","-0,12%"],["NCLD","NCLD","Aktie","11,16 $","+1,10%"],["NEAR","NEAR","Krypto","2,93 $","-3,66%"],["NEO","NEO","Krypto","1,47 $","-4,97%"],["NET","NET","Aktie","294,62 $","-0,66%"],["NFLX","NFLX","Aktie","60,75 $","+0,02%"],["NIL","NIL","Krypto","$0.041832","-4,31%"],["NIO","NIO","Aktie","2,87 $","Geschlossen"],["NKE","NKE","Aktie","37,30 $","Geschlossen"],["NOK","NOK","Aktie","7,56 $","+0,10%"],["NOT","NOT","Krypto","$0.0₃2805","-3,92%"],["ONDO","ONDO","Krypto","$0.29095","+1,52%"],["OP","OP","Krypto","$0.067515","-3,34%"],["ORCL","ORCL","Aktie","107,75 $","+0,05%"],["NOW","NOW","Aktie","92,81 $","-0,52%"],["NXPC","NXPC","Krypto","$0.12742","-4,41%"],["OURA","Oura","Aktie","48,28 $","-0,30%"],["ORDI","ORDI","Krypto","2,54 $","-3,37%"],["PALLADIUM","Palladium","Rohstoff","905,20 $","+0,45%"],["PANW","PANW","Aktie","366,98 $","+0,28%"],["PAXG","PAXG","Krypto","3.651,25 $","+0,03%"],["PENDLE","PENDLE","Krypto","1,15 $","-3,41%"],["PENGU","PENGU","Krypto","$0.0042605","-3,15%"],["PLATINUM","Platinum","Rohstoff","1.343,75 $","+0,22%"],["PEOPLE","PEOPLE","Krypto","$0.0051045","+3,29%"],["PNUT","PNUT","Krypto","$0.026665","-0,87%"],["POL","POL","Krypto","$0.075275","-2,46%"],["POLYX","POLYX","Krypto","$0.024892","-5,47%"],["PONS","PONS","Krypto","$0.10268","+2,72%"],["POPCAT","POPCAT","Krypto","$0.026545","-4,27%"],["PROVE","PROVE","Krypto","$0.12730","-5,28%"],["PURR","PURR","Krypto","$0.076225","-4,90%"],["PURRDAT","PURRDAT","Aktie","7,61 $","-2,41%"],["PYTH","PYTH","Krypto","$0.045725","-4,26%"],["QCOM","QCOM","Aktie","178,67 $","-0,13%"],["QNT","QNT","Krypto","34,10 $","-0,47%"],["RBLX","Roblox","Aktie","57,90 $","Geschlossen"],["RDDT","RDDT","Aktie","93,47 $","-0,14%"],["RENDER","RENDER","Krypto","1,31 $","-5,39%"],["RESOLV","RESOLV","Krypto","$0.014185","+0,53%"],["RELIANCE","RELIANCE","Aktie","14,59 $","-0,78%"],["REZ","REZ","Krypto","$0.0023230","-3,00%"],["RIOT","RIOT","Aktie","17,59 $","Geschlossen"],["RIVN","RIVN","Aktie","12,21 $","-0,29%"],["RKLB","RKLB","Aktie","50,79 $","-0,05%"],["RSR","RSR","Krypto","$0.0012145","-4,67%"],["RUNE","RUNE","Krypto","$0.56877","+0,08%"],["S","S","Krypto","$0.027105","-3,58%"],["SAGA","SAGA","Krypto","$0.013610","-4,83%"],["SEI","SEI","Krypto","$0.037195","-2,83%"],["SHAZ","SHAZ","Aktie","18,38 $","+6,77%"],["SHEIN","SHEIN","Aktie","4,46 $","+0,38%"],["SHOP","SHOP","Aktie","142,38 $","Geschlossen"],["SKHX","SKHX","Aktie","847,17 $","+1,41%"],["SAND","SAND","Krypto","$0.032865","-4,13%"],["SILVER","Silver","Rohstoff","43,82 $","-0,35%"],["SKHY","SKHY","Aktie","119,75 $","+1,21%"],["SKY","SKY","Krypto","$0.046930","-8,75%"],["SMCI","SMCI","Aktie","23,71 $","Geschlossen"],["SMSN","SMSN","Aktie","135,70 $","+0,83%"],["SNDK","SNDK","Aktie","86,06 $","+0,58%"],["SNX","SNX","Krypto","$0.13830","-3,56%"],["SNXX","SNXX","ETF","1,94 $","+1,50%"],["SOFI","SOFI","Aktie","13,40 $","Geschlossen"],["SOFTBANK","SOFTBANK","Aktie","18,31 $","+0,03%"],["SOPH","SOPH","Krypto","$0.0₃8421","-4,54%"],["SOXL","SOXL","ETF","36,72 $","+1,25%"],["SOXS","SOXS","ETF","53,07 $","-1,02%"],["SP500","S&P 500","Index","7.300,25 $","+0,01%"],["SPX","SPX","Krypto","$0.26885","-1,52%"],["STABLE","STABLE","Krypto","$0.023900","-1,52%"],["STBL","STBL","Krypto","$0.020128","-0,43%"],["STRC","STRC","Aktie","98,31 $","-0,58%"],["STRK","STRK","Krypto","$0.030165","-2,98%"],["STX","STX","Krypto","$0.26595","+1,16%"],["SOL","Solana","Krypto","70,47 $","-1,60%"],["SUI","SUI","Krypto","$0.65015","-3,04%"],["SUPER","SUPER","Krypto","$0.11284","-4,39%"],["SUSHI","SUSHI","Krypto","$0.14305","-4,12%"],["SYRUP","SYRUP","Krypto","$0.067490","-2,63%"],["TAO","TAO","Krypto","180,83 $","-3,10%"],["TIA","TIA","Krypto","$0.33205","-1,93%"],["TNSR","TNSR","Krypto","$0.018130","-5,87%"],["TQQQ","TQQQ","ETF","48,54 $","-0,30%"],["TRB","TRB","Krypto","12,92 $","-1,41%"],["TRUMP","TRUMP","Krypto","$0.75945","-12,10%"],["TRX","TRX","Krypto","$0.29943","-0,23%"],["TSM","TSM","Aktie","354,19 $","+0,48%"],["TTWO","Take-Two Interactive","Aktie","229,22 $","Geschlossen"],["TURBO","TURBO","Krypto","$0.0₃5658","-3,82%"],["TWST","TWST","Aktie","110,42 $","-0,68%"],["U","Unity Software","Aktie","50,65 $","Geschlossen"],["UBER","UBER","Aktie","66,80 $","Geschlossen"],["UMA","UMA","Krypto","$0.22485","-5,56%"],["UMC","UMC","Aktie","13,35 $","+0,01%"],["UNITREE","UNITREE","Aktie","115,68 $","+0,29%"],["URNM","URNM","ETF","37,63 $","+0,27%"],["USAR","USAR","Aktie","6,68 $","-0,25%"],["USELESS","USELESS","Krypto","$0.068526","-6,27%"],["UNI","UNI","Krypto","4,69 $","-1,42%"],["USUAL","USUAL","Krypto","$0.010980","-6,95%"],["VIRTUAL","VIRTUAL","Krypto","$0.35195","-3,58%"],["VVV","VVV","Krypto","25,49 $","-2,38%"],["W","W","Krypto","$0.0086805","-4,93%"],["WCT","WCT","Krypto","$0.026980","-5,70%"],["WDC","WDC","Aktie","294,38 $","+0,71%"],["WLD","WLD","Krypto","$0.23875","-2,23%"],["WLFI","World Liberty Financial","Krypto","$0.017315","-50,33%"],["XBI","XBI","ETF","159,25 $","+0,23%"],["XLE","XLE","ETF","62,14 $","+0,15%"],["XLM","XLM","Krypto","$0.12285","-2,46%"],["XMR","XMR","Krypto","421,08 $","+1,03%"],["XPL","XPL","Krypto","$0.045635","-1,33%"],["XTEN","XTEN","Krypto","$0.16015","+5,90%"],["YGG","YGG","Krypto","$0.020135","-3,80%"],["ZEC","ZEC","Krypto","726,63 $","-2,78%"],["ZEN","ZEN","Krypto","3,62 $","-2,10%"],["XRP","XRP","Krypto","$0.93645","-1,16%"],["ZHIPU","ZHIPU","Aktie","45,77 $","+1,00%"],["ZETA","ZETA","Krypto","$0.027580","-4,67%"],["ZK","ZK","Krypto","$0.0058675","-6,06%"],["ZM","ZM","Aktie","89,14 $","-0,60%"],["ZORA","ZORA","Krypto","$0.0040270","-3,82%"],["ZRO","ZRO","Krypto","1,06 $","-2,52%"],["ACE","ACE","Krypto","$0.081100","+5,60%"],["COMP","COMP","Krypto","17,87 $","-1,41%"],["EWJ","EWJ","ETF","89,22 $","-0,15%"],["EWZ","EWZ","ETF","33,34 $","-0,19%"],["IMX","IMX","Krypto","$0.089605","-4,43%"],["JUP","JUP","Krypto","$0.23605","-4,16%"],["kNEIRO","kNEIRO","Krypto","$0.045410","-3,44%"],["kBONK","kBONK","Krypto","$0.0020625","-3,98%"],["kPEPE","kPEPE","Krypto","$0.0033736","-3,69%"],["NIFTY","NIFTY","Index","25.856,50 $","-0,05%"],["PLTR","PLTR","Aktie","172,08 $","-0,31%"],["PUMP","PUMP","Krypto","$0.0025715","-1,17%"],["SKR","SKR","Krypto","$0.0088680","-3,84%"],["SMH","SMH","ETF","439,22 $","+0,12%"],["TLT","TLT","ETF","81,09 $","-0,01%"],["WIF","WIF","Krypto","$0.13515","-3,05%"],["CRWD","CRWD","Aktie","217,92 $","+0,35%"],["TTWO","TTWO","Aktie","230,37 $","-0,19%"]];
 const A=RAW.map((r,i)=>({i,s:r[0],n:r[1],t:r[2],p:r[3],c:r[4],ch:r[4]==='Geschlossen'?null:parseFloat(r[4].replace('%','').replace(',','.')),live:null}));
@@ -307,16 +349,22 @@ async function startLive(){
 }
 function goOffline(){
  $('status').className='status off';
- $('stxt').textContent='Momentaufnahme vom 29.11.2026, 04:25 Uhr · keine Live-Verbindung';
- $('help').hidden=false;
+ $('stxt').textContent='Live-Daten gerade nicht erreichbar · Momentaufnahme vom 29.11.2026, 04:25 Uhr';
 }
 
 /* ---------- Liste ---------- */
-const CATS=[['alle','Alle',()=>true],['Aktie','Aktien',x=>x.t==='Aktie'],['Krypto','Krypto',x=>x.t==='Krypto'],['ETF','ETFs',x=>x.t==='ETF'],['Rohstoff','Rohstoffe',x=>x.t==='Rohstoff'],['idx','Indizes & Devisen',x=>x.t==='Index'||x.t==='Devisen']];
+let FAV=new Set();try{(JSON.parse(localStorage.getItem('mib-fav')||'[]')).forEach(s=>FAV.add(s))}catch(e){}
+function saveFav(){try{localStorage.setItem('mib-fav',JSON.stringify([...FAV]))}catch(e){}}
+const CATS=[['alle','Alle',()=>true],['fav','★ Favoriten',x=>FAV.has(x.s)],['Aktie','Aktien',x=>x.t==='Aktie'],['Krypto','Krypto',x=>x.t==='Krypto'],['ETF','ETFs',x=>x.t==='ETF'],['Rohstoff','Rohstoffe',x=>x.t==='Rohstoff'],['idx','Indizes & Devisen',x=>x.t==='Index'||x.t==='Devisen']];
 let cat='alle',q='',sort='app';
 try{const v=localStorage.getItem('mib-sort');if(v)sort=v}catch(e){}
 $('sort').value=sort;
-$('chips').innerHTML=CATS.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]==='alle'}">${c[1]} <span class="small">${A.filter(c[2]).length}</span></button>`).join('');
+function renderChips(){$('chips').innerHTML=CATS.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]} <span class="small">${A.filter(c[2]).length}</span></button>`).join('')}
+renderChips();
+function toggleFav(x){if(FAV.has(x.s))FAV.delete(x.s);else FAV.add(x.s);saveFav();renderChips();
+ document.querySelectorAll('[data-fav="'+x.i+'"]').forEach(b=>{b.setAttribute('aria-pressed',FAV.has(x.s));b.textContent=FAV.has(x.s)?'★':'☆'});
+ if(cur===x)favHead();if(cat==='fav')render()}
+function favHead(){const on=FAV.has(cur.s);$('dfav').setAttribute('aria-pressed',on);$('dfav').textContent=on?'★':'☆';$('dfav').setAttribute('aria-label',on?'Favorit entfernen':'Als Favorit markieren')}
 const brow=x=>{const v=chv(x);return `<button class="brow" data-i="${x.i}"><span class="bsym">${esc(x.s)}</span><span class="bnm">${esc(x.n)}</span><span class="bch ${v>=0?'up':'dn'}">${esc(fmtCh(v))}</span></button>`};
 function renderBoards(){
  const mv=A.filter(x=>chv(x)!==null);
@@ -332,15 +380,26 @@ function render(){
  if(sort==='win')l.sort((a,b)=>(chv(b)??-1e9)-(chv(a)??-1e9));
  if(sort==='lose')l.sort((a,b)=>(chv(a)??1e9)-(chv(b)??1e9));
  $('count').textContent=l.length+(l.length===1?' Wert':' Werte');
- $('list').innerHTML=l.length?l.map(x=>`<button class="item" data-i="${x.i}">
+ if(sort==='app'&&FAV.size)l.sort((a,b)=>(FAV.has(b.s)-FAV.has(a.s))||a.i-b.i);
+ $('list').innerHTML=l.length?l.map(x=>`<div class="lrow"><button class="item" data-i="${x.i}">
   <span><span class="isym">${esc(x.s)}</span><span class="tag ${x.t==='Krypto'?'k':''}">${esc(x.t)}</span><br><span class="inm">${esc(x.n)}</span></span>
-  <span><span class="ipx" data-p="${x.i}">${esc(px(x))}</span><br><span class="ich ${cls(x)}" data-c="${x.i}">${esc(chTxt(x))}</span></span></button>`).join(''):'<div class="empty">Kein Wert gefunden. Versuch es mit einem anderen Suchbegriff.</div>';
+  <span><span class="ipx" data-p="${x.i}">${esc(px(x))}</span><br><span class="ich ${cls(x)}" data-c="${x.i}">${esc(chTxt(x))}</span></span></button><button class="star" data-fav="${x.i}" aria-pressed="${FAV.has(x.s)}" aria-label="Favorit ${esc(x.s)}">${FAV.has(x.s)?'★':'☆'}</button></div>`).join(''):`<div class="empty">${cat==='fav'?'Noch keine Favoriten. Tippe bei einem Wert auf ☆, dann erscheint er hier.':'Kein Wert gefunden. Versuch es mit einem anderen Suchbegriff.'}</div>`;
 }
-function renderAll(){renderBoards();render()}
+const HC=[['alle','Alle',()=>true],['Krypto','Krypto',x=>x.t==='Krypto'],['Aktie','Aktien',x=>x.t==='Aktie'||x.t==='ETF'],['roh','Rohstoffe & Indizes',x=>x.t==='Rohstoff'||x.t==='Index'||x.t==='Devisen']];
+let hcat='alle';
+$('hchips').innerHTML=HC.map(c=>`<button class="chip" data-h="${c[0]}" aria-pressed="${c[0]==='alle'}">${c[1]}</button>`).join('');
+$('hchips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;hcat=b.dataset.h;document.querySelectorAll('#hchips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderHeat()});
+function renderHeat(){
+ const f=HC.find(c=>c[0]===hcat)[2];
+ const l=A.filter(x=>f(x)&&chv(x)!==null).sort((a,b)=>Math.abs(chv(b))-Math.abs(chv(a))).slice(0,40).sort((a,b)=>chv(b)-chv(a));
+ $('hgrid').innerHTML=l.map(x=>{const v=chv(x),a=.16+Math.min(Math.abs(v)/8,1)*.78,up=v>=0;
+  return `<button class="tile" data-i="${x.i}" style="background:${up?`rgba(242,193,78,${a.toFixed(2)})`:`rgba(255,59,92,${a.toFixed(2)})`};color:${up&&a>.55?'#120d05':'#fff'}"><b>${esc(x.s)}</b><span>${esc(fmtCh(v))}</span></button>`}).join('')||'<div class="empty">Keine Daten.</div>';
+}
+function renderAll(){renderBoards();renderHeat();render()}
 function updatePrices(){
  document.querySelectorAll('[data-p]').forEach(el=>{const x=A[+el.dataset.p];const t=px(x);if(el.textContent!==t){el.textContent=t;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
  document.querySelectorAll('.ich[data-c]').forEach(el=>{const x=A[+el.dataset.c];el.textContent=chTxt(x);el.className='ich '+cls(x)});
- renderBoards();
+ renderBoards();renderHeat();
  if(cur)headPx();
 }
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
@@ -354,7 +413,7 @@ async function loadCandles(x,tf){
  if(!LIVE||!x.live)return null;
  const t=TF.find(z=>z[0]===tf),end=Date.now(),start=t[3]?end-t[3]:0;
  const r=await info({type:'candleSnapshot',req:{coin:x.live.coin,interval:t[2],startTime:start,endTime:end}});
- return (r||[]).map(k=>{const c=parseFloat(k.c),o=parseFloat(k.o),h=parseFloat(k.h),l=parseFloat(k.l);return{t:+k.t,c,o:isFinite(o)?o:c,h:isFinite(h)?h:c,l:isFinite(l)?l:c}}).filter(k=>isFinite(k.c));
+ return (r||[]).map(k=>{const c=parseFloat(k.c),o=parseFloat(k.o),h=parseFloat(k.h),l=parseFloat(k.l),v=parseFloat(k.v);return{t:+k.t,c,o:isFinite(o)?o:c,h:isFinite(h)?h:c,l:isFinite(l)?l:c,v:isFinite(v)?v:0}}).filter(k=>isFinite(k.c));
 }
 const sma=(a,n)=>a.length<n?null:a.slice(-n).reduce((s,v)=>s+v,0)/n;
 function rsi(a,n=14){if(a.length<=n)return null;let g=0,l=0;for(let i=a.length-n;i<a.length;i++){const d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+g/l)}
@@ -372,32 +431,52 @@ function fmtT(t){const d=new Date(t);return ['live','1h','1d'].includes(curTf)?d
 let mode='line',shown=null;
 try{const m=localStorage.getItem('mib-mode');if(m==='candle'||m==='line')mode=m}catch(e){}
 /* Kerzen zusammenfassen, damit jede mindestens ~6px breit ist */
-function bucket(a,max){if(a.length<=max)return a;const k=Math.ceil(a.length/max),out=[];
- for(let i=0;i<a.length;i+=k){const g=a.slice(i,i+k);out.push({t:g[0].t,o:g[0].o,c:g[g.length-1].c,h:Math.max(...g.map(z=>z.h)),l:Math.min(...g.map(z=>z.l))})}return out}
+function bucket(a,max){if(a.length<=max)return a.map((z,i)=>({...z,j:i}));const k=Math.ceil(a.length/max),out=[];
+ for(let i=0;i<a.length;i+=k){const g=a.slice(i,i+k);out.push({t:g[0].t,o:g[0].o,c:g[g.length-1].c,h:Math.max(...g.map(z=>z.h)),l:Math.min(...g.map(z=>z.l)),v:g.reduce((s,z)=>s+(z.v||0),0),j:Math.min(i+k-1,a.length-1)})}return out}
+let IND={ma:false,vol:false,rsi:false};
+try{const o=JSON.parse(localStorage.getItem('mib-ind')||'{}');IND={...IND,...o}}catch(e){}
+function smaS(c,n){const o=[];let s=0;for(let i=0;i<c.length;i++){s+=c[i];if(i>=n)s-=c[i-n];o.push(i>=n-1?s/n:null)}return o}
+function rsiS(c,n=14){const o=[];for(let i=0;i<c.length;i++){if(i<n){o.push(null);continue}let g=0,l=0;for(let k=i-n+1;k<=i;k++){const d=c[k]-c[k-1];if(d>0)g+=d;else l-=d}o.push(l===0?100:100-100/(1+g/l))}return o}
 function drawChart(){
  const s=$('chart'),W=s.clientWidth,Hh=s.clientHeight,p=16;
- if(!cs||cs.length<2||!W){s.innerHTML='';shown=null;return}
+ if(!cs||cs.length<2||!W){s.innerHTML='';shown=null;$('rsi').innerHTML='';return}
  const pw=W-2*p,cand=mode==='candle';
  shown=cand?bucket(cs,Math.max(12,Math.floor(pw/6))):cs;
- const n=shown.length,mn=Math.min(...shown.map(z=>cand?z.l:z.c)),mx=Math.max(...shown.map(z=>cand?z.h:z.c)),rg=mx-mn||mx*.001||1;
- const step=cand?pw/n:pw/(n-1),X=i=>cand?p+step*(i+.5):p+i*step,Y=v=>p+(1-(v-mn)/rg)*(Hh-2*p);
+ const n=shown.length,full=cs.map(z=>z.c),J=i=>shown[i].j??i,pick=a=>a?shown.map((z,i)=>a[J(i)]):null;
+ const s20=pick(IND.ma?smaS(full,20):null),s50=pick(IND.ma?smaS(full,50):null);
+ const vh=IND.vol?Math.round(Hh*.2):0,pb=Hh-p-vh; /* Preisbereich unten */
+ const vals=shown.flatMap(z=>cand?[z.l,z.h]:[z.c]).concat((s20||[]).filter(v=>v!==null),(s50||[]).filter(v=>v!==null));
+ const mn=Math.min(...vals),mx=Math.max(...vals),rg=mx-mn||mx*.001||1;
+ const step=cand?pw/n:pw/(n-1),X=i=>cand?p+step*(i+.5):p+i*step,Y=v=>p+(1-(v-mn)/rg)*(pb-p);
  const first=shown[0],last=shown[n-1],col=last.c>=(cand?first.o:first.c)?'var(--up)':'var(--dn)';
  let g='';
+ if(IND.vol){const vm=Math.max(...shown.map(z=>z.v||0))||1,bw=Math.max(1,Math.min(14,step*.68));
+  g+=shown.map((z,i)=>{const h=(z.v||0)/vm*(vh-6),up=z.c>=z.o;return `<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(Hh-p-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" fill="${up?'var(--up)':'var(--dn)'}" opacity=".35"/>`}).join('');}
  if(cand){
   const bw=Math.max(1,Math.min(14,step*.68));
-  g=shown.map((z,i)=>{const up=z.c>=z.o,cl=up?'var(--up)':'var(--dn)',x=X(i),y1=Y(Math.max(z.o,z.c)),y2=Y(Math.min(z.o,z.c));
+  g+=shown.map((z,i)=>{const up=z.c>=z.o,cl=up?'var(--up)':'var(--dn)',x=X(i),y1=Y(Math.max(z.o,z.c)),y2=Y(Math.min(z.o,z.c));
    return `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y(z.h).toFixed(1)}" y2="${Y(z.l).toFixed(1)}" stroke="${cl}" stroke-width="1"/><rect x="${(x-bw/2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,y2-y1).toFixed(1)}" fill="${cl}" rx="1"/>`}).join('');
  }else{
   const line=shown.map((z,i)=>X(i).toFixed(1)+','+Y(z.c).toFixed(1)).join(' ');
-  g=`<polygon points="${X(0).toFixed(1)},${Hh-p} ${line} ${X(n-1).toFixed(1)},${Hh-p}" fill="${col}" opacity=".10"/>
+  g+=`<polygon points="${X(0).toFixed(1)},${pb} ${line} ${X(n-1).toFixed(1)},${pb}" fill="${col}" opacity=".10"/>
  <polyline fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" points="${line}"/>
  <circle cx="${X(n-1).toFixed(1)}" cy="${Y(last.c).toFixed(1)}" r="4" fill="${col}"/>`;
  }
+ const pl=(a,c)=>{const pts=a.map((v,i)=>v===null?null:X(i).toFixed(1)+','+Y(v).toFixed(1)).filter(Boolean).join(' ');return pts?`<polyline fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" opacity=".95" points="${pts}"/>`:''};
+ if(s20)g+=pl(s20,'#f3eee6');if(s50)g+=pl(s50,'var(--vio)');
  const yl=Y(last.c);
  s.innerHTML=g+`<line x1="${p}" x2="${W-p}" y1="${yl.toFixed(1)}" y2="${yl.toFixed(1)}" stroke="${col}" stroke-dasharray="2 4" opacity=".6"/>
  <line id="cx" x1="0" x2="0" y1="${p}" y2="${Hh-p}" stroke="var(--mut)" stroke-dasharray="3 3" visibility="hidden"/>`;
  const lo=Math.min(...cs.map(z=>z.l??z.c)),hi=Math.max(...cs.map(z=>z.h??z.c));
  $('rng').innerHTML=`<span>${esc(fmtT(cs[0].t))}</span><span>Tief ${esc(fmtPx(lo))} · Hoch ${esc(fmtPx(hi))}</span><span>${esc(fmtT(cs[cs.length-1].t))}</span>`;
+ /* RSI */
+ const rw=$('rsiw');rw.hidden=!IND.rsi;
+ if(IND.rsi){const r=$('rsi'),RW=r.clientWidth,RH=r.clientHeight;if(RW){const rs=pick(rsiS(full)),RX=i=>cand?p+(RW-2*p)/n*(i+.5):p+i*(RW-2*p)/(n-1),RY=v=>6+(1-v/100)*(RH-12);
+  const pts=rs.map((v,i)=>v===null?null:RX(i).toFixed(1)+','+RY(v).toFixed(1)).filter(Boolean).join(' ');const lr=rs[rs.length-1];
+  r.innerHTML=`<rect x="${p}" y="${RY(70)}" width="${RW-2*p}" height="${RY(30)-RY(70)}" fill="var(--vio)" opacity=".08"/>
+  <line x1="${p}" x2="${RW-p}" y1="${RY(70)}" y2="${RY(70)}" stroke="var(--dn)" stroke-dasharray="3 4" opacity=".6"/><line x1="${p}" x2="${RW-p}" y1="${RY(30)}" y2="${RY(30)}" stroke="var(--up)" stroke-dasharray="3 4" opacity=".6"/>
+  ${pts?`<polyline fill="none" stroke="var(--vio)" stroke-width="1.8" points="${pts}"/>`:''}`;
+  $('rsil').textContent='RSI (14)'+(lr!=null?' · aktuell '+lr.toFixed(0)+(lr>70?' (überkauft)':lr<30?' (überverkauft)':''):' · zu wenige Kerzen');}}
 }
 function hover(e){
  if(!shown||shown.length<2)return;const r=$('fig').getBoundingClientRect(),p=16,pw=r.width-2*p,n=shown.length,cand=mode==='candle';
@@ -427,7 +506,7 @@ function startWs(x){
  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
   if(m.channel!=='trades'||!Array.isArray(m.data)||cur!==x)return;
   m.data.forEach(tr=>{const v=parseFloat(tr.px);if(!isFinite(v))return;x.live.px=v;
-   if(curTf==='live'&&cs){const tm=+tr.time||Date.now(),m=Math.floor(tm/60e3)*60e3,lc=cs[cs.length-1];if(lc&&lc.t===m){lc.c=v;lc.h=Math.max(lc.h,v);lc.l=Math.min(lc.l,v)}else if(!lc||m>lc.t)cs.push({t:m,o:lc?lc.c:v,h:v,l:v,c:v});const lim=Date.now()-30*60e3;while(cs.length>2&&cs[0].t<lim)cs.shift()}});
+   if(curTf==='live'&&cs){const tm=+tr.time||Date.now(),m=Math.floor(tm/60e3)*60e3,lc=cs[cs.length-1];const sz=parseFloat(tr.sz)||0;if(lc&&lc.t===m){lc.c=v;lc.h=Math.max(lc.h,v);lc.l=Math.min(lc.l,v);lc.v=(lc.v||0)+sz}else if(!lc||m>lc.t)cs.push({t:m,o:lc?lc.c:v,h:v,l:v,c:v,v:sz});const lim=Date.now()-30*60e3;while(cs.length>2&&cs[0].t<lim)cs.shift()}});
   headPx();if(curTf==='live'){drawChart();showSig()}
  };
 }
@@ -442,7 +521,7 @@ async function showTf(){
  if(id!==reqId)return;
  if(Array.isArray(r)&&r.length>1){cs=r;$('cmsg').innerHTML='';drawChart();showSig();return}
  const lbl=esc(TF.find(t=>t[0]===curTf)[1]);
- $('cmsg').innerHTML=!LIVE?`<strong>Chart nur mit Live-Verbindung</strong><span>Öffne die Seite ausserhalb dieser Vorschau, dann erscheint hier der Chart für „${lbl}“.</span>`
+ $('cmsg').innerHTML=!LIVE?`<strong>Gerade keine Live-Verbindung</strong><span>Der Chart für „${lbl}“ erscheint, sobald die Kursdaten wieder erreichbar sind.</span>`
   :!x.live?`<strong>Kein Live-Kurs für ${esc(x.s)}</strong><span>Dieser Wert ist in den öffentlichen Marktdaten nicht unter diesem Namen zu finden.</span>`
   :r==='err'?`<strong>Kurse konnten nicht geladen werden</strong><span>Versuch es gleich nochmal mit einem Tipp auf „${lbl}“.</span>`
   :`<strong>Keine Kurse für „${lbl}“</strong><span>Für diesen Zeitraum liegen keine Daten vor.</span>`;
@@ -450,7 +529,7 @@ async function showTf(){
 }
 function openD(x){
  cur=x;$('dsym').textContent=x.s;$('dname').innerHTML=`${esc(x.n)} <span class="tag ${x.t==='Krypto'?'k':''}">${esc(x.t)}</span>`;
- headPx();$('ov').classList.add('on');document.body.style.overflow='hidden';
+ headPx();favHead();$('ov').classList.add('on');document.body.style.overflow='hidden';
  try{if(location.hash!=='#'+x.s)history.replaceState(null,'','#'+x.s)}catch(e){}
  if(LIVE&&x.live)startWs(x);
  startComm(x);
@@ -461,11 +540,20 @@ $('tf').innerHTML=TF.map(t=>`<button data-tf="${t[0]}" aria-pressed="false">${t[
 $('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;curTf=b.dataset.tf;showTf()});
 function setMode(m){mode=m;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('mib-mode',m)}catch(e){}unhover();drawChart()}
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+function syncInd(){document.querySelectorAll('#ind [data-ind]').forEach(b=>b.setAttribute('aria-pressed',!!IND[b.dataset.ind]))}
+syncInd();
+$('ind').addEventListener('click',e=>{const b=e.target.closest('[data-ind]');if(!b)return;IND[b.dataset.ind]=!IND[b.dataset.ind];try{localStorage.setItem('mib-ind',JSON.stringify(IND))}catch(err){}syncInd();drawChart()});
 setMode(mode);
 $('close').addEventListener('click',closeD);
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeD()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeD()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openD(A[+b.dataset.i])});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-fav]');if(s){toggleFav(A[+s.dataset.fav]);return}const b=e.target.closest('[data-i]');if(b)openD(A[+b.dataset.i])});
+$('dfav').addEventListener('click',()=>{if(cur)toggleFav(cur)});
+$('dshare').addEventListener('click',async()=>{if(!cur)return;const x=cur,b=$('dshare');
+ const url=location.href.split('#')[0]+'#'+x.s,text=`${x.s} (${x.n}): ${px(x)}, ${chTxt(x)} in 24 Std. Live-Chart, Trend-Signal und Community auf Radar.`;
+ try{if(navigator.share){await navigator.share({title:'Radar · '+x.s,text,url});return}}catch(err){if(err&&err.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+' '+url);b.textContent='Link kopiert ✓'}catch(err){b.textContent='Kopieren nicht möglich'}
+ setTimeout(()=>{b.textContent='Teilen'},2500)});
 
 /* ---------- Community-Chat (Supabase) ---------- */
 const SB=CONFIG.supabaseUrl.replace(/\/+$/,''),SBK=CONFIG.supabaseKey,FH=CONFIG.finnhubKey;
@@ -476,10 +564,38 @@ async function sbFetch(path,opt={}){
  try{const r=await fetch(SB+'/rest/v1/'+path,{...opt,signal:ctl.signal,headers:{apikey:SBK,'Content-Type':'application/json',...(opt.headers||{})}});
   if(!r.ok)throw new Error('HTTP '+r.status);return r.status===201||r.status===204?null:await r.json()}finally{clearTimeout(to)}
 }
+/* Moderation: Wortfilter, gesperrte Links, Meldungen */
+const BAD_WORDS=['hurensohn','wichser','fotze','missgeburt','schwuchtel','nigger','neger','kanake','spast','arschloch','fick dich','motherfucker','faggot','retard'];
+const SCAM=['garantiert','guaranteed','100x','1000x','dm me','schreib mir privat','privatnachricht','telegram','whatsapp','signal-gruppe','signal gruppe','seed phrase','seedphrase','private key','wallet connect','airdrop claim','gratis krypto','free crypto','verdopple','double your'];
+const BAD_LINK=/(t\.me|telegram\.|wa\.me|whatsapp\.|discord\.gg|discord\.com\/invite|bit\.ly|tinyurl\.|t\.co\/|goo\.gl|cutt\.ly|is\.gd|linktr\.ee|rebrand\.ly)/i;
+const LINK_IN_TEXT=/(https?:\/\/|www\.)\S+/i;
+const norm=s=>String(s||'').toLowerCase().replace(/[0@]/g,'o').replace(/[1!]/g,'i').replace(/3/g,'e').replace(/\$/g,'s');
+function modCheck(name,body,link){
+ const all=norm(name+' '+body);
+ if(BAD_WORDS.some(w=>all.includes(w)))return 'Dein Beitrag enthält Beleidigungen. Bitte formuliere ihn anders.';
+ if(SCAM.some(w=>all.includes(w)))return 'Dein Beitrag enthält Begriffe, die oft für Betrug genutzt werden (z. B. Telegram, „garantiert“, Seed Phrase). Bitte lass sie weg.';
+ if(LINK_IN_TEXT.test(body))return 'Links gehören ins Link-Feld. Wähle dafür „News teilen“.';
+ if(link&&BAD_LINK.test(link))return 'Links zu Chat-Gruppen und Kurzlinks sind nicht erlaubt.';
+ return '';
+}
+let reports={},myReports=new Set();
+try{(JSON.parse(localStorage.getItem('mib-reported')||'[]')).forEach(id=>myReports.add(id))}catch(e){}
+const HIDE_AT=3;
 async function loadPosts(x){
  if(!SB||!SBK){chatErr='setup';return}
  try{const r=await sbFetch('posts?symbol=eq.'+encodeURIComponent(x.s)+'&select=id,name,body,kind,link,created_at&order=created_at.desc&limit=100');
-  if(cur!==x)return;posts=Array.isArray(r)?r:[];chatErr=''}catch(e){chatErr='err'}
+  if(cur!==x)return;posts=Array.isArray(r)?r:[];chatErr='';
+  const ids=posts.map(p=>p.id).filter(n=>Number.isInteger(n));reports={};
+  if(ids.length){try{const rr=await sbFetch('reports?select=post_id&post_id=in.('+ids.join(',')+')');(rr||[]).forEach(o=>{reports[o.post_id]=(reports[o.post_id]||0)+1})}catch(e){}}
+ }catch(e){chatErr='err'}
+}
+async function reportPost(id,btn){
+ if(myReports.has(id))return;
+ btn.disabled=true;btn.textContent='Wird gemeldet …';
+ try{await sbFetch('reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({post_id:id})});
+  myReports.add(id);try{localStorage.setItem('mib-reported',JSON.stringify([...myReports]))}catch(e){}
+  reports[id]=(reports[id]||0)+1;renderFeed();
+ }catch(e){btn.disabled=false;btn.textContent='Melden hat nicht geklappt'}
 }
 /* ---------- Automatische News (Finnhub) ---------- */
 const KW={GOLD:'gold',SILVER:'silver',CL:'crude|oil|wti',BRENTOIL:'brent|crude|oil',NATGAS:'natural gas',COPPER:'copper',PLATINUM:'platinum',PALLADIUM:'palladium',HO:'heating oil',SP500:'s&p 500|s&p500',NAS100:'nasdaq',JP225:'nikkei',KR200:'kospi',NIFTY:'nifty',EUR:'euro|ecb',GBP:'pound|sterling|bank of england',JPY:'yen|bank of japan'};
@@ -514,14 +630,15 @@ async function loadNews(x){
 }
 function ago(ms){const s=Math.max(0,(Date.now()-ms)/1000);if(s<60)return 'gerade eben';if(s<3600)return 'vor '+Math.floor(s/60)+' Min.';if(s<86400)return 'vor '+Math.floor(s/3600)+' Std.';return new Date(ms).toLocaleDateString('de-CH')}
 function renderFeed(){
- const user=posts.map(p=>({id:'p'+p.id,auto:false,name:p.name,body:p.body,kind:p.kind,link:/^https:\/\//.test(p.link||'')?p.link:'',time:Date.parse(p.created_at)}));
+ const user=posts.map(p=>{const all=norm(p.name+' '+p.body),bad=BAD_WORDS.some(w=>all.includes(w))||SCAM.some(w=>all.includes(w))||BAD_LINK.test(p.body||'')||!!(p.link&&BAD_LINK.test(p.link));
+  return{id:'p'+p.id,pid:p.id,auto:false,name:p.name,body:p.body,kind:p.kind,link:/^https:\/\//.test(p.link||'')&&!BAD_LINK.test(p.link)?p.link:'',time:Date.parse(p.created_at),hidden:bad||(reports[p.id]||0)>=HIDE_AT||myReports.has(p.id)}});
  let l=(cfil==='user'?user:cfil==='auto'?news:user.concat(news)).sort((a,b)=>b.time-a.time);
  const notes=[];
- if(cfil!=='auto'){if(chatErr==='setup')notes.push('Der Chat ist noch nicht eingerichtet.');else if(chatErr==='err')notes.push('Beiträge konnten nicht geladen werden. Der Chat funktioniert nur auf der eigenen Website, nicht in der Vorschau.')}
+ if(cfil!=='auto'){if(chatErr==='setup')notes.push('Der Chat ist noch nicht eingerichtet.');else if(chatErr==='err')notes.push('Beiträge konnten gerade nicht geladen werden. Versuch es gleich nochmal.')}
  if(cfil!=='user'){if(newsErr==='setup')notes.push('Automatische News sind noch nicht eingerichtet.');else if(newsErr==='err')notes.push('News konnten nicht geladen werden.')}
- $('feed').innerHTML=l.map(p=>`<li class="post"><span class="av ${p.auto?'auto':''}" aria-hidden="true">${esc((p.name||'?').trim().charAt(0).toUpperCase()||'?')}</span><div>
+ $('feed').innerHTML=l.map(p=>p.hidden?`<li class="post hid"><span class="av" aria-hidden="true">–</span><div><p class="small">Dieser Beitrag wurde ausgeblendet, weil er gemeldet wurde oder gegen die Regeln verstösst.</p></div></li>`:`<li class="post"><span class="av ${p.auto?'auto':''}" aria-hidden="true">${esc((p.name||'?').trim().charAt(0).toUpperCase()||'?')}</span><div>
   <div class="meta"><b>${esc(p.name)}</b><span>${p.auto?'Automatische Meldung':p.kind==='news'?'News':'Gedanke'}</span><span>${esc(ago(p.time))}</span>${p.fresh?'<span class="new">Neu</span>':''}</div>
-  <p>${esc(p.body)}</p>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="nofollow ugc noopener">Zur Meldung →</a>`:''}</div></li>`).join('')
+  <p>${esc(p.body)}</p>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="nofollow ugc noopener">Zur Meldung →</a>`:''}${p.auto?'':`<button class="rep" data-rep="${p.pid}" type="button">Melden</button>`}</div></li>`).join('')
   +(!l.length&&!notes.length?'<li class="note">Noch keine Beiträge. Schreib als Erstes, was du denkst.</li>':'')
   +notes.map(n=>`<li class="note">${esc(n)}</li>`).join('');
 }
@@ -535,6 +652,8 @@ function startComm(x){
 }
 function stopComm(){clearInterval(chatTimer);clearInterval(newsTimer)}
 $('ckind').addEventListener('change',e=>{const n=e.target.value==='news';$('clink').hidden=!n;$('cbody').placeholder=n?'Worum geht es in der Meldung?':'Was denkst du über diesen Wert?'});
+$('feed').addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(!b)return;const id=+b.dataset.rep;
+ if(b.dataset.sure){reportPost(id,b)}else{b.dataset.sure='1';b.textContent='Wirklich melden?';setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.sure;b.textContent='Melden'}},4000)}});
 $('cbody').addEventListener('input',e=>{$('cinfo').textContent=e.target.value.length+' / 500'});
 $('cfilter').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cfil=b.dataset.f;document.querySelectorAll('#cfilter .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderFeed()});
 $('cform').addEventListener('submit',async e=>{
@@ -545,6 +664,7 @@ $('cform').addEventListener('submit',async e=>{
  if(!name)return say('Bitte gib einen Namen ein.');
  if(!body)return say('Bitte schreib einen Beitrag.');
  if(kind==='news'&&link&&!/^https:\/\/\S+$/.test(link))return say('Der Link muss mit https:// beginnen.');
+ const mc=modCheck(name,body,kind==='news'?link:'');if(mc)return say(mc);
  if(Date.now()-lastSend<20000)return say('Bitte warte kurz vor dem nächsten Beitrag.');
  $('csend').disabled=true;say('Wird gepostet …');
  try{await sbFetch('posts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({symbol:x.s,name,body,kind,link:kind==='news'&&link?link:null})});
@@ -564,10 +684,106 @@ async function loadBand(){
 }
 loadBand();setInterval(loadBand,5*60e3);
 
+/* ---------- Sprache: Deutsch / English ---------- */
+let LANG='de';
+try{LANG=localStorage.getItem('mib-lang')||((navigator.language||'de').toLowerCase().startsWith('de')?'de':'en')}catch(e){}
+const EN={
+'Aktien, Krypto und Rohstoffe auf einer Tafel':'Stocks, crypto and commodities on one board',
+'Alle Werte aus der trench.io-App mit Kurs und 24-Stunden-Veränderung. Tippe auf einen Wert für Chart und Trend-Signal.':'Every asset from the trench.io app with price and 24-hour change. Tap an asset for its chart and trend signal.',
+'Verbinde mit Live-Daten …':'Connecting to live data …',
+'Werte':'assets','Wert':'asset','im Plus':'up','im Minus':'down','live':'live','Markt geschlossen':'Market closed',
+'Jetzt auf trench.io handeln →':'Trade now on trench.io →','Zu trench.io →':'Go to trench.io →','Auf trench.io handeln →':'Trade on trench.io →','trench.io öffnen →':'Open trench.io →',
+'Grösste Gewinner (24 Std.)':'Top gainers (24h)','Grösste Verlierer (24 Std.)':'Top losers (24h)',
+'Heatmap':'Heatmap','Die stärksten Bewegungen der letzten 24 Stunden. Je kräftiger die Farbe, desto grösser die Veränderung. Gold heisst gestiegen, Rot gefallen.':'The biggest moves of the last 24 hours. The stronger the colour, the bigger the change. Gold means up, red means down.',
+'Alle':'All','Krypto':'Crypto','Aktien':'Stocks','Rohstoffe & Indizes':'Commodities & indices','★ Favoriten':'★ Favourites','ETFs':'ETFs','Rohstoffe':'Commodities','Indizes & Devisen':'Indices & FX',
+'Aktie':'Stock','Rohstoff':'Commodity','Index':'Index','Devisen':'FX','ETF':'ETF',
+'Alle Werte':'All assets','Stand 29.11.2026, 04:25 Uhr, abgelesen aus einer Bildschirmaufnahme der App.':'As of 29 Nov 2026, 04:25, read from a screen recording of the app.',
+'Reihenfolge wie in der App':'Order as in the app','A bis Z':'A to Z','Gewinner zuerst':'Gainers first','Verlierer zuerst':'Losers first',
+'Symbol oder Name suchen':'Search symbol or name','Suchen':'Search','Sortierung':'Sort order',
+'Kein Wert gefunden. Versuch es mit einem anderen Suchbegriff.':'No asset found. Try a different search term.',
+'Noch keine Favoriten. Tippe bei einem Wert auf ☆, dann erscheint er hier.':'No favourites yet. Tap ☆ on an asset and it will show up here.',
+'Neueste Meldungen':'Latest news','Werden automatisch geladen und alle 5 Minuten aktualisiert. Zu jedem Wert findest du die passenden Meldungen in der Detailansicht.':'Loaded automatically and refreshed every 5 minutes. Each asset shows its own news in the detail view.',
+'Bereit zum Handeln?':'Ready to trade?','Orders, Depot und Hebel findest du auf trench.io.':'Orders, portfolio and leverage are on trench.io.',
+'Impressum & Datenschutz':'Legal notice & privacy',
+'Live · Hyperliquid':'Live · Hyperliquid','Stand 29.11.2026, 04:25 Uhr':'As of 29 Nov 2026, 04:25','Teilen':'Share','Link kopiert ✓':'Link copied ✓','Kopieren nicht möglich':'Copy not possible',
+'Als Favorit markieren':'Add to favourites','Favorit entfernen':'Remove from favourites','Schliessen':'Close','Zeitraum':'Time range','Darstellung':'Chart type','Indikatoren':'Indicators','Sprache wechseln':'Switch language',
+'Live':'Live','1 Std':'1H','1 Tag':'1D','1 Woche':'1W','1 Monat':'1M','3 Monate':'3M','6 Monate':'6M','All':'All',
+'Linie':'Line','Kerzen':'Candles','Volumen':'Volume','Ø 20':'MA 20','Ø 50':'MA 50',
+'Lade Kurse …':'Loading prices …','Gerade keine Live-Verbindung':'No live connection right now',
+'Dieser Wert ist in den öffentlichen Marktdaten nicht unter diesem Namen zu finden.':'This asset is not available under this name in the public market data.',
+'Kurse konnten nicht geladen werden':'Prices could not be loaded','Für diesen Zeitraum liegen keine Daten vor.':'No data for this time range.',
+'Steigt oder fällt?':'Up or down?','Eher steigend':'Leaning up','Eher fallend':'Leaning down','Neutral':'Neutral',
+'Für diesen Zeitraum gibt es noch zu wenige Kurse für eine Auswertung.':'Not enough prices in this range for an analysis yet.',
+'Mit Live-Daten wertet die Seite hier pro Zeitraum aus, ob die Signale eher nach oben oder unten zeigen, und erklärt warum: Trend über gleitende Durchschnitte, Momentum und RSI.':'With live data, this shows for each time range whether the signals lean up or down, and why: trend via moving averages, momentum and RSI.',
+'Technische Auswertung vergangener Kurse. Sie sagt nicht voraus, was passiert, und ist keine Anlageberatung. News, Zahlen oder grosse Orders können den Kurs jederzeit drehen.':'Technical analysis of past prices. It does not predict what will happen and is not investment advice. News, earnings or large orders can turn the price at any time.',
+'Der Kurs liegt über seinem Durchschnitt der letzten 20 Kerzen. Kurzfristig dominieren die Käufer.':'The price is above its 20-candle average. Buyers dominate short term.',
+'Der Kurs liegt unter seinem Durchschnitt der letzten 20 Kerzen. Kurzfristig dominieren die Verkäufer.':'The price is below its 20-candle average. Sellers dominate short term.',
+'Der 20er-Durchschnitt liegt über dem 50er. Der übergeordnete Trend zeigt nach oben.':'The 20 average is above the 50 average. The broader trend points up.',
+'Der 20er-Durchschnitt liegt unter dem 50er. Der übergeordnete Trend zeigt nach unten.':'The 20 average is below the 50 average. The broader trend points down.',
+'Community und News':'Community and news','Teile Meldungen und deine Einschätzung zu diesem Wert. Neue Meldungen erscheinen hier automatisch.':'Share news and your view on this asset. New headlines appear here automatically.',
+'Dein Name':'Your name','Art des Beitrags':'Post type','Gedanke':'Thought','News teilen':'Share news','News':'News','Beitrag':'Post',
+'Was denkst du über diesen Wert?':'What do you think about this asset?','Worum geht es in der Meldung?':'What is the news about?',
+'Link zur Meldung (https://…)':'Link to the article (https://…)','Link zur Meldung':'Link to the article','Posten':'Post','Filter':'Filter',
+'Beiträge':'Posts','Automatische News':'Automatic news','Automatische Meldung':'Automatic news','Zur Meldung →':'Read article →','Neu':'New',
+'Melden':'Report','Wirklich melden?':'Report this post?','Wird gemeldet …':'Reporting …','Melden hat nicht geklappt':'Report failed',
+'Lade Beiträge …':'Loading posts …','Noch keine Beiträge. Schreib als Erstes, was du denkst.':'No posts yet. Be the first to share your view.',
+'Der Chat ist noch nicht eingerichtet.':'The chat is not set up yet.','Beiträge konnten gerade nicht geladen werden. Versuch es gleich nochmal.':'Posts could not be loaded right now. Please try again shortly.',
+'Automatische News sind noch nicht eingerichtet.':'Automatic news is not set up yet.','News konnten nicht geladen werden.':'News could not be loaded.',
+'Dieser Beitrag wurde ausgeblendet, weil er gemeldet wurde oder gegen die Regeln verstösst.':'This post was hidden because it was reported or breaks the rules.',
+'Beiträge sind Meinungen der Nutzer und keine Anlageberatung. Prüfe Meldungen immer selbst, bevor du handelst. Keine Beleidigungen, keine Werbung für Chat-Gruppen, keine Gewinnversprechen. Beiträge, die mehrfach gemeldet werden, werden ausgeblendet.':'Posts are user opinions and not investment advice. Always check news yourself before you trade. No insults, no promotion of chat groups, no profit promises. Posts reported several times are hidden.',
+'Bitte gib einen Namen ein.':'Please enter a name.','Bitte schreib einen Beitrag.':'Please write a post.','Der Link muss mit https:// beginnen.':'The link must start with https://.',
+'Bitte warte kurz vor dem nächsten Beitrag.':'Please wait a moment before posting again.','Wird gepostet …':'Posting …','Gepostet.':'Posted.','Posten hat nicht geklappt. Versuch es nochmal.':'Posting failed. Please try again.',
+'Dein Beitrag enthält Beleidigungen. Bitte formuliere ihn anders.':'Your post contains insults. Please rephrase it.',
+'Dein Beitrag enthält Begriffe, die oft für Betrug genutzt werden (z. B. Telegram, „garantiert“, Seed Phrase). Bitte lass sie weg.':'Your post contains terms often used in scams (e.g. Telegram, “guaranteed”, seed phrase). Please remove them.',
+'Links gehören ins Link-Feld. Wähle dafür „News teilen“.':'Links go in the link field. Choose “Share news” for that.','Links zu Chat-Gruppen und Kurzlinks sind nicht erlaubt.':'Links to chat groups and short links are not allowed.',
+'gerade eben':'just now','Keine Daten.':'No data.',
+'Keine Anlageberatung. Der Handel mit Aktien, Kryptowährungen und Rohstoffen, besonders mit Hebel, birgt hohe Risiken. Du kannst dein eingesetztes Kapital verlieren. Live-Kurse: öffentliche Marktdaten von Hyperliquid (api.hyperliquid.xyz), Mittelkurs aus dem Orderbuch. Sie können leicht von den Kursen in der trench.io-App abweichen. Ohne Live-Verbindung: Momentaufnahme aus einer Bildschirmaufnahme, automatisch ausgelesen, einzelne Werte können falsch sein. News: Finnhub. Community-Beiträge sind Meinungen der Nutzer. Die Links zu trench.io sind Empfehlungslinks mit dem Code BDSR1313.':'Not investment advice. Trading stocks, crypto and commodities, especially with leverage, carries high risk. You can lose the capital you invest. Live prices: public market data from Hyperliquid (api.hyperliquid.xyz), mid price from the order book. They may differ slightly from prices in the trench.io app. Without a live connection: snapshot read automatically from a screen recording, individual values may be wrong. News: Finnhub. Community posts are user opinions. Links to trench.io are referral links with the code BDSR1313.'
+};
+const ENR=[
+[/^(\d+) Werte$/,'$1 assets'],[/^(\d+) Wert$/,'$1 asset'],
+[/^vor (\d+) Min\.$/,'$1 min ago'],[/^vor (\d+) Std\.$/,'$1 h ago'],[/^(.*) · vor (\d+) Min\.$/,'$1 · $2 min ago'],[/^(.*) · vor (\d+) Std\.$/,'$1 · $2 h ago'],
+[/^(.*)\(24 Std\.\)$/,'$1(24h)'],
+[/^Live · aktualisiert (.+)$/,'Live · updated $1'],
+[/^Live-Daten gerade nicht erreichbar · Momentaufnahme vom 29\.11\.2026, 04:25 Uhr$/,'Live data unavailable right now · snapshot from 29 Nov 2026, 04:25'],
+[/^Live: (\d+) von (\d+) Werten werden laufend aktualisiert\. Werte ohne Live-Kurs zeigen die Momentaufnahme vom 29\.11\.2026, 04:25 Uhr\.$/,'Live: $1 of $2 assets update continuously. Assets without a live price show the snapshot from 29 Nov 2026, 04:25.'],
+[/^Kein Live-Kurs für diesen Wert, Stand 29\.11\.2026, 04:25 Uhr$/,'No live price for this asset, as of 29 Nov 2026, 04:25'],
+[/^Kein Live-Kurs für (.+)$/,'No live price for $1'],
+[/^Keine Kurse für „(.+)“$/,'No prices for “$1”'],
+[/^Versuch es gleich nochmal mit einem Tipp auf „(.+)“\.$/,'Try again shortly by tapping “$1”.'],
+[/^Der Chart für „(.+)“ erscheint, sobald die Kursdaten wieder erreichbar sind\.$/,'The “$1” chart appears as soon as price data is reachable again.'],
+[/^(\d+) % der Signale zeigen nach oben, (\d+) % nach unten \(Zeitraum (.+)\)$/,(m,a,b,c)=>`${a}% of signals point up, ${b}% down (range ${EN[c]||c})`],
+[/^Im gewählten Zeitraum ist der Kurs um ([\d,]+) % gestiegen \(positives Momentum\)\.$/,'In this range the price rose by $1% (positive momentum).'],
+[/^Im gewählten Zeitraum ist der Kurs um ([\d,]+) % gefallen \(negatives Momentum\)\.$/,'In this range the price fell by $1% (negative momentum).'],
+[/^RSI (\d+): überkauft\. Nach so starken Anstiegen kommt es häufiger zu Rücksetzern\.$/,'RSI $1: overbought. Pullbacks become more likely after such strong gains.'],
+[/^RSI (\d+): überverkauft\. Nach so starken Abgaben kommt es häufiger zu Erholungen\.$/,'RSI $1: oversold. Rebounds become more likely after such strong losses.'],
+[/^RSI (\d+): weder überkauft noch überverkauft\.$/,'RSI $1: neither overbought nor oversold.'],
+[/^Tief (.+) · Hoch (.+)$/,'Low $1 · High $2'],
+[/^RSI \(14\) · aktuell (\d+) \(überkauft\)$/,'RSI (14) · now $1 (overbought)'],[/^RSI \(14\) · aktuell (\d+) \(überverkauft\)$/,'RSI (14) · now $1 (oversold)'],[/^RSI \(14\) · aktuell (\d+)$/,'RSI (14) · now $1'],[/^RSI \(14\) · zu wenige Kerzen$/,'RSI (14) · not enough candles'],
+[/^Eröffnung (.+) · Hoch (.+)$/,'Open $1 · High $2'],[/^Tief (.+) · Schluss (.+)$/,'Low $1 · Close $2'],
+[/^Favorit (.+)$/,'Favourite $1']
+];
+function tr(s){if(LANG!=='en')return null;const k=s.trim();if(!k)return null;if(EN[k])return s.replace(k,EN[k]);for(const [re,to] of ENR){if(re.test(k))return s.replace(k,k.replace(re,to))}return null}
+function trNode(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest('script,style'))return;const v=tr(n.nodeValue);if(v!==null&&v!==n.nodeValue)n.nodeValue=v;return}
+ if(n.nodeType!==1||n.closest('script,style'))return;
+ for(const a of ['placeholder','aria-label','title']){const v=n.getAttribute&&n.getAttribute(a);if(v){const w=tr(v);if(w!==null&&w!==v)n.setAttribute(a,w)}}
+ if(n.tagName==='OPTION'){const v=tr(n.textContent);if(v!==null)n.textContent=v}
+ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let c;while(c=w.nextNode()){if(c.nodeType===3)trNode(c);else for(const a of ['placeholder','aria-label','title']){const v=c.getAttribute(a);if(v){const x=tr(v);if(x!==null&&x!==v)c.setAttribute(a,x)}}}
+}
+if(LANG==='en'){
+ document.documentElement.lang='en';document.title='Radar · Stocks, crypto & commodities';
+ trNode(document.body);
+ const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode);if(m.type==='attributes')trNode(m.target)}});
+ mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
+}
+$('lang').textContent=LANG==='en'?'DE':'EN';
+$('lang').addEventListener('click',()=>{try{localStorage.setItem('mib-lang',LANG==='en'?'de':'en')}catch(e){}location.reload()});
+/* fmtCh / fmtPx bleiben im Schweizer/Deutschen Zahlenformat */
+
 renderAll();
 const h=decodeURIComponent(location.hash.slice(1));const hx=h&&A.find(x=>x.s===h);if(hx)openD(hx);
 window.addEventListener('hashchange',()=>{const s=location.hash.slice(1);const x=A.find(y=>y.s===s);if(x&&x!==cur)openD(x)});
 startLive();
+if(CONFIG.goatcounter&&/^[a-z0-9-]{2,40}$/.test(CONFIG.goatcounter)&&location.protocol==='https:'){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://'+CONFIG.goatcounter+'.goatcounter.com/count';document.head.appendChild(g)}
 }
 </script>
 </body>
